@@ -12,6 +12,7 @@ import AuthProvider from "./context/AuthProvider";
 import MyBids from "./component/MyBids/MyBids";
 import MyProducts from "./component/MyProducts/MyProducts";
 import ProductDetails from "./component/ProductDetails/ProductDetails";
+import PrivateRoute from "../Routes/PrivateRoute";
 
 const router = createBrowserRouter([
   {
@@ -36,17 +37,29 @@ const router = createBrowserRouter([
       },
       {
         path: "/mypProducts",
-        element: <MyProducts />,
+        element: (
+          <PrivateRoute>
+            <MyProducts />
+          </PrivateRoute>
+        ),
       },
       {
         path: "/myBids",
-        element: <MyBids />,
+        element: (
+          <PrivateRoute>
+            <MyBids />
+          </PrivateRoute>
+        ),
       },
       {
         path: "/productDetails/:id",
         loader: ({ params }) =>
           fetch(`http://localhost:3000/product/${params.id}`),
-        element: <ProductDetails />,
+        element: (
+          <PrivateRoute>
+            <ProductDetails />
+          </PrivateRoute>
+        ),
       },
     ],
   },

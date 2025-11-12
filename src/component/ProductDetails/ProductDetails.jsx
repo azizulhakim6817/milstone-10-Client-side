@@ -8,7 +8,7 @@ import { useState } from "react";
 const ProductDetails = () => {
   const { user } = useContext(AuthContext);
   const [bids, setBids] = useState([]);
-  console.log("Products", bids);
+  //console.log("Products", bids);
 
   const product = useLoaderData();
   const { _id: productId, price_max, price_min, title, status } = product;
@@ -16,7 +16,9 @@ const ProductDetails = () => {
   const bidModuleRef = useRef(null);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/product/bids/${productId}`)
+    fetch(`http://localhost:3000/product/bids/${productId}`, {
+      headers: { authorization: `Bearer ${user.accessToken}` },
+    })
       .then((res) => res.json())
       .then((data) => {
         console.log("Bids for this product", data);
